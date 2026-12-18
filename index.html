@@ -4,258 +4,60 @@
 <meta charset="UTF-8">
 <title>Instituto Cria-Atividade | Bolão Mega da Virada</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<style>
-:root {
-  --laranja: #f7931e;
-  --laranja-escuro: #e06d00;
-  --branco: #ffffff;
-  --cinza: #f5f5f5;
-  --texto: #333;
-}
-
-* {
-  box-sizing: border-box;
-  font-family: "Segoe UI", Arial, sans-serif;
-}
-
-body {
-  margin: 0;
-  background: var(--cinza);
-  color: var(--texto);
-}
-
-header {
-  background: linear-gradient(90deg, var(--laranja), var(--laranja-escuro));
-  color: white;
-  padding: 30px 20px;
-  text-align: center;
-}
-
-header h1 {
-  margin: 0;
-  font-size: 32px;
-}
-
-header p {
-  margin-top: 8px;
-  font-size: 18px;
-}
-
-nav {
-  display: flex;
-  justify-content: center;
-  background: white;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-}
-
-nav button {
-  background: none;
-  border: none;
-  padding: 15px 25px;
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--laranja);
-  transition: 0.3s;
-}
-
-nav button:hover {
-  background: #fff3e6;
-}
-
-nav button.active {
-  border-bottom: 4px solid var(--laranja);
-  color: var(--laranja-escuro);
-}
-
-section {
-  display: none;
-  max-width: 1100px;
-  margin: 30px auto;
-  padding: 25px;
-}
-
-section.active {
-  display: block;
-}
-
-.card {
-  background: white;
-  border-radius: 12px;
-  padding: 25px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-  margin-bottom: 20px;
-}
-
-.card h2 {
-  margin-top: 0;
-  color: var(--laranja-escuro);
-}
-
-.highlight {
-  background: #fff3e0;
-  border-left: 6px solid var(--laranja);
-  padding: 15px;
-  font-size: 18px;
-  font-weight: bold;
-}
-
-iframe {
-  width: 100%;
-  height: 600px;
-  border: none;
-  border-radius: 10px;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #777;
-  font-size: 14px;
-}
-
-.lista-jogos {
-  margin-bottom: 30px;
-}
-
-.tipo-aposta {
-  color: #d35400;
-  margin: 30px 0 15px;
-  border-left: 5px solid #f39c12;
-  padding-left: 10px;
-}
-
-.jogo {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-}
-
-.bola {
-  width: 44px;
-  height: 44px;
-  background: #2ecc71;
-  color: white;
-  font-weight: bold;
-  font-size: 15px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.2);
-}
-
-.titulo-dia-sorte {
-  color: #f39c12;
-  font-size: 22px;
-  margin-bottom: 20px;
-  border-left: 5px solid #f1c40f;
-  padding-left: 10px;
-}
-
-.jogo-dia-sorte {
-  margin-bottom: 20px;
-}
-
-.jogo-dia-sorte .numeros {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 6px;
-}
-
-.mes-sorte {
-  font-weight: bold;
-  color: #555;
-  letter-spacing: 2px;
-  font-size: 14px;
-}
-
-.resumo-caixa {
-  margin-top: 50px;
-  padding: 25px;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-}
-
-.resumo-caixa h3 {
-  margin-bottom: 20px;
-  color: #d35400;
-  border-left: 5px solid #f39c12;
-  padding-left: 10px;
-}
-
-.tabela-resumo {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 16px;
-}
-
-.tabela-resumo th {
-  background: #f39c12;
-  color: #fff;
-  padding: 12px;
-}
-
-.tabela-resumo td {
-  padding: 12px;
-  border-bottom: 1px solid #eee;
-  text-align: center;
-}
-
-.tabela-resumo td:first-child,
-.tabela-resumo td:nth-child(2) {
-  text-align: left;
-}
-
-.tabela-resumo tfoot td {
-  background: #fdf2e9;
-  font-size: 18px;
-  color: #27ae60;
-}
-
-</style>
+<meta name="description" content="Bolão solidário da Mega-Sena da Virada do Instituto Cria-Atividade: cotas, jogos registrados, conferência de resultado e quiz de Natal.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
 </head>
-
 <body>
 
 <header>
+  <canvas id="neve" aria-hidden="true"></canvas>
   <h1>Instituto Cria-Atividade</h1>
   <p>Bolão Solidário da Mega-Sena da Virada 🎉</p>
+  <div class="contagem" id="contagem" role="timer" aria-live="off">
+    <div class="tempo"><b id="t-d">--</b><span>dias</span></div>
+    <div class="tempo"><b id="t-h">--</b><span>horas</span></div>
+    <div class="tempo"><b id="t-m">--</b><span>min</span></div>
+    <div class="tempo"><b id="t-s">--</b><span>seg</span></div>
+  </div>
+  <div class="legenda-contagem" id="legenda-contagem"></div>
 </header>
 
-<nav>
-  <button class="active" onclick="trocarAba('inicio', this)">Início</button>
-  <button onclick="trocarAba('cotas', this)">Cotas</button>
-  <button onclick="trocarAba('jogos', this)">Jogos Feitos</button>
+<nav role="tablist" aria-label="Seções do site">
+  <button role="tab" data-aba="inicio" class="active">Início</button>
+  <button role="tab" data-aba="cotas">Cotas</button>
+  <button role="tab" data-aba="jogos">Jogos feitos</button>
+  <button role="tab" data-aba="quiz">🎄 Quiz de Natal</button>
 </nav>
 
+<main>
 <!-- INÍCIO -->
 <section id="inicio" class="active">
   <div class="card">
     <h2>🎊 Bem-vindo</h2>
-    <p>
-      O <strong>Instituto Cria-Atividade</strong> organiza o Bolão da Mega-Sena da Virada
-      com foco em transparência, organização e confiança entre os participantes.
-    </p>
+    <p>O <strong>Instituto Cria-Atividade</strong> organiza o Bolão da Mega-Sena da Virada com foco em transparência, organização e confiança entre os participantes.</p>
   </div>
 
-  <div class="card highlight">
-    💰 Valor de cada cota: <strong>R$ 20,00</strong>
+  <div class="stats">
+    <div class="stat"><b data-to="20" data-pre="R$ ">0</b><span>por cota</span></div>
+    <div class="stat"><b data-to="4480" data-pre="R$ ">0</b><span>investidos em apostas</span></div>
+    <div class="stat"><b data-to="236">0</b><span>jogos na Mega-Sena</span></div>
+    <div class="stat"><b data-to="4">0</b><span>jogos no Dia de Sorte</span></div>
   </div>
 
   <div class="card">
-    <h2>📌 Como funciona</h2>
-    <ul>
-      <li>Pix para deduwe@me.com</li>
-      <li>Confira o destinatário -> <strong>Deborah Anna Duwe Pastor</strong> </li>
-      <li>Planilha pública para conferência na aba "Cotas"</li>
-      <li>Jogos registrados e auditáveis</li>
-      <li>Participação coletiva e solidária</li>
-    </ul>
+    <h2>📌 Como participar</h2>
+    <ol class="passos">
+      <li>Faça o Pix para a chave abaixo.
+        <div class="pix"><code id="chave-pix">deduwe@me.com</code><button class="btn" id="copiar">Copiar chave Pix</button></div>
+      </li>
+      <li>Confira o destinatário antes de confirmar: <strong>Deborah Anna Duwe Pastor</strong>.</li>
+      <li>Acompanhe sua cota na planilha pública, na aba “Cotas”.</li>
+      <li>Veja os jogos registrados e confira o resultado na aba “Jogos feitos”.</li>
+    </ol>
   </div>
 </section>
 
@@ -263,233 +65,65 @@ footer {
 <section id="cotas">
   <div class="card">
     <h2>📊 Controle de Cotas</h2>
-    <p>
-      Abaixo está a planilha oficial com todas as cotas registradas (pode haver atrasos para o registro da cota).
-    </p>
-  <div class="card highlight">
-    ⚠️ <strong> O valor do prêmio apresentado é meramente ilustrativo e corresponde a uma simulação. Sobre o montante total poderão incidir encargos, tributos e demais deduções legais, os quais podem alterar o valor final a ser efetivamente recebido.</strong>
-  </div>
-    <iframe 
-      src="https://docs.google.com/spreadsheets/d/1yYx0LPrmg3p2EEw2is6kENiefOYvQm5n/preview">
-    </iframe>
+    <p>Abaixo está a planilha oficial com todas as cotas registradas (pode haver atraso no registro da cota).</p>
+    <div class="card aviso fixo">⚠️ O valor do prêmio apresentado é meramente ilustrativo e corresponde a uma simulação. Sobre o montante total poderão incidir encargos, tributos e demais deduções legais, os quais podem alterar o valor final a ser efetivamente recebido.</div>
+    <div class="planilha"><iframe title="Planilha de cotas" loading="lazy" src="https://docs.google.com/spreadsheets/d/1yYx0LPrmg3p2EEw2is6kENiefOYvQm5n/preview"></iframe></div>
+    <p><a href="https://docs.google.com/spreadsheets/d/1yYx0LPrmg3p2EEw2is6kENiefOYvQm5n/preview" target="_blank" rel="noopener">Abrir a planilha em uma nova aba</a></p>
   </div>
 </section>
 
 <!-- JOGOS -->
 <section id="jogos">
   <div class="card">
-    <h2>🎰 Jogos Realizados Mega da Virada</h2>
-
-    <h3 class="tipo-aposta">Apostas Simples (6 números)</h3>
-    <div id="apostas-simples" class="lista-jogos"></div>
-
-    <h3 class="tipo-aposta">Apostas com Mais Números</h3>
-    <div id="apostas-multiplas" class="lista-jogos"></div>
-  </div>
-  <!-- DIA DE SORTE -->
-<div class="aposta-bloco">
-  <h3 class="titulo-dia-sorte">
-    🍀 Jogos Realizados Dia de Sorte
-  </h3>
-
-  <div class="jogo-dia-sorte">
-    <div class="numeros">
-      <span class="bola">01</span>
-      <span class="bola">04</span>
-      <span class="bola">05</span>
-      <span class="bola">10</span>
-      <span class="bola">15</span>
-      <span class="bola">25</span>
-      <span class="bola">30</span>
+    <h2>🎯 Conferir resultado</h2>
+    <p>Digite as 6 dezenas sorteadas na Mega-Sena. Os números que coincidem ficam dourados em todos os jogos.</p>
+    <div class="conferir">
+      <input id="dezenas" inputmode="numeric" placeholder="Ex.: 05 17 23 38 44 59" aria-label="Dezenas sorteadas" autocomplete="off">
+      <button class="btn clara" id="limpar">Limpar</button>
+      <div id="resultado-conf" aria-live="polite"></div>
     </div>
-    <div class="mes-sorte">DEZEMBRO</div>
   </div>
 
-  <div class="jogo-dia-sorte">
-    <div class="numeros">
-      <span class="bola">06</span>
-      <span class="bola">08</span>
-      <span class="bola">10</span>
-      <span class="bola">15</span>
-      <span class="bola">23</span>
-      <span class="bola">25</span>
-      <span class="bola">26</span>
+  <div class="card">
+    <h2>🎰 Jogos realizados: Mega da Virada</h2>
+    <h3 class="tipo">Apostas simples (6 números)</h3>
+    <div id="apostas-simples"></div>
+    <h3 class="tipo">Apostas com mais números</h3>
+    <div id="apostas-multiplas"></div>
+  </div>
+
+  <div class="card">
+    <h2>🍀 Jogos realizados: Dia de Sorte</h2>
+    <div id="dia-sorte"></div>
+  </div>
+
+  <div class="card">
+    <h2>🧾 Discriminação das apostas</h2>
+    <div class="rolagem">
+    <table class="tabela-resumo">
+      <thead><tr><th>Modalidade</th><th>Tipo de jogo</th><th>Valor unitário</th><th>Quantidade</th><th>Subtotal</th></tr></thead>
+      <tbody>
+        <tr><td>Mega-Sena</td><td>Jogo com 11 números</td><td>R$ 2.772,00</td><td>1</td><td>R$ 2.772,00</td></tr>
+        <tr><td>Mega-Sena</td><td>Jogo com 7 números</td><td>R$ 42,00</td><td>8</td><td>R$ 336,00</td></tr>
+        <tr><td>Mega-Sena</td><td>Jogo com 6 números</td><td>R$ 6,00</td><td>227</td><td>R$ 1.362,00</td></tr>
+        <tr><td>Dia de Sorte</td><td>Jogo simples</td><td>R$ 2,50</td><td>4</td><td>R$ 10,00</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="4"><strong>Total geral</strong></td><td><strong>R$ 4.480,00</strong></td></tr></tfoot>
+    </table>
     </div>
-    <div class="mes-sorte">DEZEMBRO</div>
   </div>
-
-  <div class="jogo-dia-sorte">
-    <div class="numeros">
-      <span class="bola">05</span>
-      <span class="bola">14</span>
-      <span class="bola">15</span>
-      <span class="bola">17</span>
-      <span class="bola">21</span>
-      <span class="bola">23</span>
-      <span class="bola">27</span>
-    </div>
-    <div class="mes-sorte">SETEMBRO</div>
-  </div>
-
-  <div class="jogo-dia-sorte">
-    <div class="numeros">
-      <span class="bola">03</span>
-      <span class="bola">04</span>
-      <span class="bola">05</span>
-      <span class="bola">08</span>
-      <span class="bola">13</span>
-      <span class="bola">25</span>
-      <span class="bola">30</span>
-    </div>
-    <div class="mes-sorte">AGOSTO</div>
-  </div>
-
-  <!-- RESUMO FINANCEIRO DISCRIMINADO -->
-<div class="resumo-caixa">
-  <h3>📊 Discriminação das Apostas</h3>
-
-  <table class="tabela-resumo">
-    <thead>
-      <tr>
-        <th>Modalidade</th>
-        <th>Tipo de Jogo</th>
-        <th>Valor Unitário</th>
-        <th>Quantidade</th>
-        <th>Subtotal</th>
-      </tr>
-    </thead>
-
-    <tbody>
-      <tr>
-        <td>Mega-Sena</td>
-        <td>Jogo com 11 números</td>
-        <td>R$ 2.772,00</td>
-        <td>1</td>
-        <td>R$ 2.772,00</td>
-      </tr>
-
-      <tr>
-        <td>Mega-Sena</td>
-        <td>Jogo com 7 números</td>
-        <td>R$ 42,00</td>
-        <td>8</td>
-        <td>R$ 336,00</td>
-      </tr>
-
-      <tr>
-        <td>Mega-Sena</td>
-        <td>Jogo com 6 números</td>
-        <td>R$ 6,00</td>
-        <td>227</td>
-        <td>R$ 1.362,00</td>
-      </tr>
-
-      <tr>
-        <td>Dia de Sorte</td>
-        <td>Jogo simples</td>
-        <td>R$ 2,50</td>
-        <td>4</td>
-        <td>R$ 10,00</td>
-      </tr>
-    </tbody>
-
-    <tfoot>
-      <tr>
-        <td colspan="4"><strong>Total Geral</strong></td>
-        <td><strong>R$ 4.480,00</strong></td>
-      </tr>
-    </tfoot>
-  </table>
-</div>
-
-</div>
 </section>
 
-<footer>
-  © 2025 Instituto Cria-Atividade
-</footer>
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="card" id="quiz-card"></div>
+</section>
+</main>
 
-<script>
-function trocarAba(id, botao) {
-  document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
+<canvas id="confete" aria-hidden="true"></canvas>
+<footer>© <span id="ano"></span> Instituto Cria-Atividade · Feito com carinho para o bolão 💛</footer>
 
-  document.querySelectorAll("nav button").forEach(btn => btn.classList.remove("active"));
-  botao.classList.add("active");
-}
-
-const apostasSimples = [
-  [14,19,26,37,38,60],
-  [14,27,30,33,43,48],
-  [2,21,23,27,33,42],
-  [6,8,9,45,56,60],
-  [2,3,11,25,34,43],
-  [8,9,10,16,47,50],
-  [1,5,6,26,31,49],
-  [3,9,14,22,47,55],
-  [23,31,32,45,47,54],
-  [6,25,26,38,40,45],
-  [12,17,25,28,38,39],
-  [2,3,17,31,44,50],
-  [16,37,48,57,58,60],
-  [3,5,26,32,33,58],
-  [8,25,27,34,50,60],
-  [1,6,17,33,48,58],
-  [2,6,17,33,36,49],
-  [18,27,35,37,39,59],
-  [3,12,21,30,44,47],
-  [8,10,12,25,43,49],
-  [16,42,53,56,58,59],
-  [1,10,31,38,56,59],
-  [1,2,8,23,24,36],
-  [8,25,30,34,37,57],
-  [12,13,20,24,40,44],
-  [6,9,11,17,23,34],
-  [18,29,33,40,46,56],
-  [8,21,26,29,31,39],
-  [11,28,36,39,45,60],
-  [2,39,41,47,52,59],
-  [1,7,18,22,24,38],
-  [11,25,31,36,51,58],
-  [13,34,38,39,45,49],
-  [8,12,26,28,43,60],
-  [2,9,25,33,40,59],
-  [5,13,17,36,41,57],
-  [8,23,32,37,45,48],
-  [9,26,37,44,48,49],
-  [3,5,9,20,28,57]
-];
-
-const apostasMultiplas = [
-  [5,15,20,33,36,51,56],
-  [3,5,6,10,20,34,36,41,44,45,58],
-  [8,18,28,41,42,48,53],
-  [18,28,36,42,43,48,52],
-  [5,19,30,33,44,49,55],
-  [9,21,25,34,38,40,57],
-  [2,7,12,21,35,40,57],
-  [14,17,21,35,37,50,55],
-  [4,23,38,47,49,56,59]
-];
-
-function renderJogos(lista, containerId) {
-  const container = document.getElementById(containerId);
-  lista.forEach(jogo => {
-    const div = document.createElement("div");
-    div.className = "jogo";
-    jogo.forEach(n => {
-      const span = document.createElement("span");
-      span.className = "bola";
-      span.textContent = String(n).padStart(2, "0");
-      div.appendChild(span);
-    });
-    container.appendChild(div);
-  });
-}
-
-renderJogos(apostasSimples, "apostas-simples");
-renderJogos(apostasMultiplas, "apostas-multiplas");
-</script>
-
+<script src="js/perguntas.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
