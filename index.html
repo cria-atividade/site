@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Instituto Cria-Atividade | Bolão Mega da Virada</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bolão solidário da Mega-Sena da Virada do Instituto Cria-Atividade: cotas, jogos registrados, conferência de resultado e quiz de Natal.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header>
+  <canvas id="neve" aria-hidden="true"></canvas>
+  <h1>Instituto Cria-Atividade</h1>
+  <p>Bolão Solidário da Mega-Sena da Virada 🎉</p>
+  <div class="contagem" id="contagem" role="timer" aria-live="off">
+    <div class="tempo"><b id="t-d">--</b><span>dias</span></div>
+    <div class="tempo"><b id="t-h">--</b><span>horas</span></div>
+    <div class="tempo"><b id="t-m">--</b><span>min</span></div>
+    <div class="tempo"><b id="t-s">--</b><span>seg</span></div>
+  </div>
+  <div class="legenda-contagem" id="legenda-contagem"></div>
+</header>
+
+<nav role="tablist" aria-label="Seções do site">
+  <button role="tab" data-aba="inicio" class="active">Início</button>
+  <button role="tab" data-aba="cotas">Cotas</button>
+  <button role="tab" data-aba="jogos">Jogos feitos</button>
+  <button role="tab" data-aba="quiz">🎄 Quiz de Natal</button>
+</nav>
+
+<main>
+<!-- INÍCIO -->
+<section id="inicio" class="active">
+  <div class="card">
+    <h2>🎊 Bem-vindo</h2>
+    <p>O <strong>Instituto Cria-Atividade</strong> organiza o Bolão da Mega-Sena da Virada com foco em transparência, organização e confiança entre os participantes.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b data-to="20" data-pre="R$ ">0</b><span>por cota</span></div>
+    <div class="stat"><b data-to="4480" data-pre="R$ ">0</b><span>investidos em apostas</span></div>
+    <div class="stat"><b data-to="236">0</b><span>jogos na Mega-Sena</span></div>
+    <div class="stat"><b data-to="4">0</b><span>jogos no Dia de Sorte</span></div>
+  </div>
+
+  <div class="card">
+    <h2>📌 Como participar</h2>
+    <ol class="passos">
+      <li>Faça o Pix para a chave abaixo.
+        <div class="pix"><code id="chave-pix">deduwe@me.com</code><button class="btn" id="copiar">Copiar chave Pix</button></div>
+      </li>
+      <li>Confira o destinatário antes de confirmar: <strong>Deborah Anna Duwe Pastor</strong>.</li>
+      <li>Acompanhe sua cota na planilha pública, na aba “Cotas”.</li>
+      <li>Veja os jogos registrados e confira o resultado na aba “Jogos feitos”.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- COTAS -->
+<section id="cotas">
+  <div class="card">
+    <h2>📊 Controle de Cotas</h2>
+    <p>Abaixo está a planilha oficial com todas as cotas registradas (pode haver atraso no registro da cota).</p>
+    <div class="card aviso fixo">⚠️ O valor do prêmio apresentado é meramente ilustrativo e corresponde a uma simulação. Sobre o montante total poderão incidir encargos, tributos e demais deduções legais, os quais podem alterar o valor final a ser efetivamente recebido.</div>
+    <div class="planilha"><iframe title="Planilha de cotas" loading="lazy" src="https://docs.google.com/spreadsheets/d/1yYx0LPrmg3p2EEw2is6kENiefOYvQm5n/preview"></iframe></div>
+    <p><a href="https://docs.google.com/spreadsheets/d/1yYx0LPrmg3p2EEw2is6kENiefOYvQm5n/preview" target="_blank" rel="noopener">Abrir a planilha em uma nova aba</a></p>
+  </div>
+</section>
+
+<!-- JOGOS -->
+<section id="jogos">
+  <div class="card">
+    <h2>🎯 Conferir resultado</h2>
+    <p>Digite as 6 dezenas sorteadas na Mega-Sena. Os números que coincidem ficam dourados em todos os jogos.</p>
+    <div class="conferir">
+      <input id="dezenas" inputmode="numeric" placeholder="Ex.: 05 17 23 38 44 59" aria-label="Dezenas sorteadas" autocomplete="off">
+      <button class="btn clara" id="limpar">Limpar</button>
+      <div id="resultado-conf" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎰 Jogos realizados: Mega da Virada</h2>
+    <h3 class="tipo">Apostas simples (6 números)</h3>
+    <div id="apostas-simples"></div>
+    <h3 class="tipo">Apostas com mais números</h3>
+    <div id="apostas-multiplas"></div>
+  </div>
+
+  <div class="card">
+    <h2>🍀 Jogos realizados: Dia de Sorte</h2>
+    <div id="dia-sorte"></div>
+  </div>
+
+  <div class="card">
+    <h2>🧾 Discriminação das apostas</h2>
+    <div class="rolagem">
+    <table class="tabela-resumo">
+      <thead><tr><th>Modalidade</th><th>Tipo de jogo</th><th>Valor unitário</th><th>Quantidade</th><th>Subtotal</th></tr></thead>
+      <tbody>
+        <tr><td>Mega-Sena</td><td>Jogo com 11 números</td><td>R$ 2.772,00</td><td>1</td><td>R$ 2.772,00</td></tr>
+        <tr><td>Mega-Sena</td><td>Jogo com 7 números</td><td>R$ 42,00</td><td>8</td><td>R$ 336,00</td></tr>
+        <tr><td>Mega-Sena</td><td>Jogo com 6 números</td><td>R$ 6,00</td><td>227</td><td>R$ 1.362,00</td></tr>
+        <tr><td>Dia de Sorte</td><td>Jogo simples</td><td>R$ 2,50</td><td>4</td><td>R$ 10,00</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="4"><strong>Total geral</strong></td><td><strong>R$ 4.480,00</strong></td></tr></tfoot>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="card" id="quiz-card"></div>
+</section>
+</main>
+
+<canvas id="confete" aria-hidden="true"></canvas>
+<footer>© <span id="ano"></span> Instituto Cria-Atividade · Feito com carinho para o bolão 💛</footer>
+
+<script src="js/perguntas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
