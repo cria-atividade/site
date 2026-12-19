@@ -109,6 +109,15 @@ iframe{display:block;position:relative;width:100%;height:600px;border:0}
 .tabela-resumo tbody tr:hover{background:#fff3e0}
 .tabela-resumo tfoot td{background:#e9f7ef;font-size:18px;color:#1e8449}
 .rolagem{overflow-x:auto}
+.em-breve{text-align:center;padding:26px 10px}
+.fantasmas{display:flex;justify-content:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.fantasmas i{width:38px;height:38px;border-radius:50%;background:#eadfcb;animation:onda 1.4s ease-in-out infinite;animation-delay:calc(var(--k)*.15s)}
+@keyframes onda{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-12px);opacity:1;background:var(--ouro)}}
+.em-breve strong{font:600 23px var(--titulo);color:var(--brasa)}
+.em-breve p{margin:6px 0 0;color:var(--suave)}
+.pontos b{display:inline-block;animation:ponto 1.2s infinite}
+.pontos b:nth-child(2){animation-delay:.2s}.pontos b:nth-child(3){animation-delay:.4s}
+@keyframes ponto{0%,60%,100%{transform:translateY(0);opacity:.3}30%{transform:translateY(-5px);opacity:1}}
 
 /* QUIZ */
 .quiz-topo{display:flex;justify-content:space-between;font-weight:800;color:var(--suave);margin-bottom:8px;flex-wrap:wrap;gap:6px}
@@ -173,19 +182,19 @@ footer{text-align:center;padding:26px 16px 34px;color:#9aa6bf;font-size:14px}
   </div>
 
   <div class="stats">
-    <div class="stat"><b data-to="30" data-pre="R$ ">0</b><span>por cota</span></div>
-    <div class="stat"><b data-to="0" data-pre="R$ ">0</b><span>investidos em apostas</span></div>
-    <div class="stat"><b data-to="0">0</b><span>jogos na Mega-Sena</span></div>
-    <div class="stat"><b data-to="0">0</b><span>jogos no Dia de Sorte</span></div>
+    <div class="stat"><b id="st-cota">0</b><span>por cota</span></div>
+    <div class="stat"><b id="st-investido">0</b><span>investidos em apostas</span></div>
+    <div class="stat"><b id="st-mega">0</b><span>jogos na Mega-Sena</span></div>
+    <div class="stat"><b id="st-sorte">0</b><span>jogos no Dia de Sorte</span></div>
   </div>
 
   <div class="card">
     <h2>📌 Como participar</h2>
     <ol class="passos">
       <li>Faça o Pix para a chave abaixo.
-        <div class="pix"><code id="chave-pix">flsdoacoes@gmail.com</code><button class="btn" id="copiar">Copiar chave Pix</button></div>
+        <div class="pix"><code id="chave-pix"></code><button class="btn" id="copiar">Copiar chave Pix</button></div>
       </li>
-      <li>Confira o destinatário antes de confirmar: <strong>Francisco Lima Dos Santos</strong>.</li>
+      <li>Confira o destinatário antes de confirmar: <strong id="pix-titular"></strong>.</li>
       <li>Acompanhe sua cota na planilha pública, na aba “Cotas”.</li>
       <li>Veja os jogos registrados e confira o resultado na aba “Jogos feitos”.</li>
     </ol>
@@ -205,7 +214,7 @@ footer{text-align:center;padding:26px 16px 34px;color:#9aa6bf;font-size:14px}
 
 <!-- JOGOS -->
 <section id="jogos">
-  <div class="card">
+  <div class="card" id="card-conferir">
     <h2>🎯 Conferir resultado</h2>
     <p>Digite as 6 dezenas sorteadas na Mega-Sena. Os números que coincidem ficam dourados em todos os jogos.</p>
     <div class="conferir">
@@ -230,13 +239,12 @@ footer{text-align:center;padding:26px 16px 34px;color:#9aa6bf;font-size:14px}
 
   <div class="card">
     <h2>🧾 Discriminação das apostas</h2>
-    <div class="rolagem">
+    <div id="tabela-vazia"></div>
+    <div class="rolagem" id="tabela-wrap">
     <table class="tabela-resumo">
       <thead><tr><th>Modalidade</th><th>Tipo de jogo</th><th>Valor unitário</th><th>Quantidade</th><th>Subtotal</th></tr></thead>
-      <tbody>
-      </tbody>
-      <tfoot>
-      </tfoot>
+      <tbody id="corpo-tabela"></tbody>
+      <tfoot><tr><td colspan="4"><strong>Total geral</strong></td><td><strong id="total-tabela">R$ 0,00</strong></td></tr></tfoot>
     </table>
     </div>
   </div>
@@ -252,6 +260,23 @@ footer{text-align:center;padding:26px 16px 34px;color:#9aa6bf;font-size:14px}
 <footer>© <span id="ano"></span> Instituto Cria-Atividade · Feito com carinho para o bolão 💛</footer>
 
 <script>
+/* =====================================================
+   CONFIGURAÇÕES: altere os valores aqui e salve
+   ===================================================== */
+const CONFIG = {
+  valorCota: 30,                          // valor de cada cota (R$)
+  investido: 0,                           // total investido em apostas (R$)
+  jogosMega: 0,                           // quantidade de jogos na Mega-Sena
+  jogosDiaDeSorte: 0,                     // quantidade de jogos no Dia de Sorte
+  pix: "flsdoacoes@gmail.com",            // chave Pix
+  titularPix: "Francisco Lima Dos Santos" // nome que aparece para conferência
+};
+/* Tabela "Discriminação das apostas". Cada linha:
+   [modalidade, tipo de jogo, valor unitário, quantidade]
+   Exemplo: ["Mega-Sena", "Jogo com 6 números", 6, 10]  */
+const TABELA = [];
+/* ===================================================== */
+
 // Banco de perguntas do Quiz de Natal
 // Formato: [pergunta, resposta correta, errada, errada, errada]
 // Para adicionar, basta incluir uma nova linha na lista.
@@ -359,6 +384,17 @@ const BANCO = [
 ];
 const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = s => document.querySelector(s);
+const fmt = (v, d) => v.toLocaleString("pt-BR", {minimumFractionDigits:d, maximumFractionDigits:d});
+const brl = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+(function(){
+  const set = (id, v, pre, dec) => { const el = $(id); el.dataset.to = v; el.dataset.dec = dec; if(pre) el.dataset.pre = pre; };
+  set("#st-cota", CONFIG.valorCota, "R$ ", Number.isInteger(CONFIG.valorCota) ? 0 : 2);
+  set("#st-investido", CONFIG.investido, "R$ ", 2);
+  set("#st-mega", CONFIG.jogosMega, "", 0);
+  set("#st-sorte", CONFIG.jogosDiaDeSorte, "", 0);
+  $("#chave-pix").textContent = CONFIG.pix;
+  $("#pix-titular").textContent = CONFIG.titularPix;
+})();
 
 /* ---------- ABAS (com link direto: #cotas, #jogos, #quiz) ---------- */
 const abas = [...document.querySelectorAll("nav button")];
@@ -392,12 +428,12 @@ tic(); setInterval(tic, 1000);
 /* ---------- NÚMEROS ANIMADOS ---------- */
 function contar(){
   document.querySelectorAll("[data-to]").forEach(el => {
-    const fim = +el.dataset.to, pre = el.dataset.pre || "";
-    if(reduz){ el.textContent = pre + fim.toLocaleString("pt-BR"); return; }
+    const fim = +el.dataset.to, pre = el.dataset.pre || "", dec = +el.dataset.dec || 0;
+    if(reduz){ el.textContent = pre + fmt(fim, dec); return; }
     const ini = performance.now();
     (function passo(t){
       const p = Math.min((t-ini)/1200, 1), e = 1 - Math.pow(1-p, 3);
-      el.textContent = pre + Math.round(fim*e).toLocaleString("pt-BR");
+      el.textContent = pre + fmt(dec ? fim*e : Math.round(fim*e), dec);
       if(p < 1) requestAnimationFrame(passo);
     })(ini);
   });
@@ -412,8 +448,11 @@ $("#copiar").onclick = async e => {
 };
 
 /* ---------- JOGOS ---------- */
+// Exemplo: [[1,2,3,4,5,6],[7,8,9,10,11,12]]
 const apostasSimples = [];
+// Exemplo: [[1,2,3,4,5,6,7],[3,5,6,10,20,34,36,41]]
 const apostasMultiplas = [];
+// Exemplo: [{n:[1,4,5,10,15,25,30], m:"DEZEMBRO"}]
 const diaDeSorte = [];
 
 let linhas = []; // {el, nums, selo}
@@ -440,6 +479,31 @@ diaDeSorte.forEach((j, k) => {
   const m = document.createElement("div"); m.className = "mes"; m.textContent = j.m;
   d.append(l, m); $("#dia-sorte").appendChild(d);
 });
+
+/* ---------- "ATUALIZAREMOS EM BREVE" + TABELA ---------- */
+function embreve(el, msg){
+  el.innerHTML = '<div class="em-breve"><div class="fantasmas">' + [0,1,2,3,4,5].map(k => '<i style="--k:'+k+'"></i>').join("") +
+    '</div><strong>🎄 Atualizaremos em breve<span class="pontos"><b>.</b><b>.</b><b>.</b></span></strong><p>' + msg + '</p></div>';
+}
+(function(){
+  const titulos = document.querySelectorAll("#jogos .tipo");
+  if(!apostasSimples.length && !apostasMultiplas.length){
+    titulos.forEach(t => t.hidden = true);
+    embreve($("#apostas-simples"), "Os jogos da Mega da Virada serão publicados aqui assim que forem registrados.");
+  } else { titulos[0].hidden = !apostasSimples.length; titulos[1].hidden = !apostasMultiplas.length; }
+  if(!diaDeSorte.length) embreve($("#dia-sorte"), "Os jogos do Dia de Sorte aparecerão aqui em breve.");
+  if(!linhas.length) $("#card-conferir").hidden = true;
+
+  if(!TABELA.length){ $("#tabela-wrap").hidden = true; embreve($("#tabela-vazia"), "A discriminação das apostas será publicada junto com os jogos."); return; }
+  let total = 0;
+  TABELA.forEach(([m, t, u, q]) => {
+    total += u*q;
+    const tr = document.createElement("tr");
+    [m, t, brl(u), q, brl(u*q)].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+    $("#corpo-tabela").appendChild(tr);
+  });
+  $("#total-tabela").textContent = brl(total);
+})();
 
 const nomes = {4:"Quadra!", 5:"Quina!", 6:"SENA! 🎉"};
 function conferir(){
