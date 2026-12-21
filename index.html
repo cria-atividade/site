@@ -183,7 +183,7 @@ footer{text-align:center;padding:26px 16px 34px;color:#9aa6bf;font-size:14px}
 
   <div class="stats">
     <div class="stat"><b id="st-cota">0</b><span>por cota</span></div>
-    <div class="stat"><b id="st-investido">1860</b><span>investidos em apostas</span></div>
+    <div class="stat"><b id="st-investido">0</b><span>investidos em apostas</span></div>
     <div class="stat"><b id="st-mega">0</b><span>jogos na Mega-Sena</span></div>
     <div class="stat"><b id="st-sorte">0</b><span>jogos no Dia de Sorte</span></div>
   </div>
@@ -244,7 +244,7 @@ footer{text-align:center;padding:26px 16px 34px;color:#9aa6bf;font-size:14px}
     <table class="tabela-resumo">
       <thead><tr><th>Modalidade</th><th>Tipo de jogo</th><th>Valor unitário</th><th>Quantidade</th><th>Subtotal</th></tr></thead>
       <tbody id="corpo-tabela"></tbody>
-      <tfoot><tr><td colspan="4"><strong>Total geral</strong></td><td><strong id="total-tabela">R$1860,00</strong></td></tr></tfoot>
+      <tfoot><tr><td colspan="4"><strong>Total geral</strong></td><td><strong id="total-tabela">R$ 0,00</strong></td></tr></tfoot>
     </table>
     </div>
   </div>
@@ -262,10 +262,12 @@ footer{text-align:center;padding:26px 16px 34px;color:#9aa6bf;font-size:14px}
 <script>
 /* =====================================================
    CONFIGURAÇÕES: altere os valores aqui e salve
+   ATENÇÃO: mude os números SÓ AQUI. Os números escritos
+   lá no HTML são substituídos por estes quando o site abre.
    ===================================================== */
 const CONFIG = {
   valorCota: 30,                          // valor de cada cota (R$)
-  investido: 0,                           // total investido em apostas (R$)
+  investido: 1860,                        // total investido em apostas (R$)
   jogosMega: 0,                           // quantidade de jogos na Mega-Sena
   jogosDiaDeSorte: 0,                     // quantidade de jogos no Dia de Sorte
   pix: "flsdoacoes@gmail.com",            // chave Pix
