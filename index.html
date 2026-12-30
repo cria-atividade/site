@@ -109,6 +109,10 @@ iframe{display:block;position:relative;width:100%;height:600px;border:0}
 .tabela-resumo tbody tr:hover{background:#fff3e0}
 .tabela-resumo tfoot td{background:#e9f7ef;font-size:18px;color:#1e8449}
 .rolagem{overflow-x:auto}
+.selo-fechado{display:block;width:max-content;max-width:100%;margin:-6px auto 18px;padding:8px 20px;border-radius:999px;background:rgba(16,26,46,.85);font:700 17px var(--titulo);animation:pulso 2.2s infinite}
+@keyframes pulso{50%{box-shadow:0 0 0 9px rgba(255,255,255,.18)}}
+.card.encerrado{border-left:8px solid #d9534f}
+.selo-fechado[hidden]{display:none}
 .em-breve{text-align:center;padding:26px 10px}
 .fantasmas{display:flex;justify-content:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
 .fantasmas i{width:38px;height:38px;border-radius:50%;background:#eadfcb;animation:onda 1.4s ease-in-out infinite;animation-delay:calc(var(--k)*.15s)}
@@ -157,6 +161,7 @@ footer{text-align:center;padding:26px 16px 34px;color:#9aa6bf;font-size:14px}
   <canvas id="neve" aria-hidden="true"></canvas>
   <h1>Instituto Cria-Atividade</h1>
   <p>Bolão Solidário da Mega-Sena da Virada 🎉</p>
+  <div class="selo-fechado" id="selo-fechado" hidden>🔒 Cotas encerradas</div>
   <div class="contagem" id="contagem" role="timer" aria-live="off">
     <div class="tempo"><b id="t-d">--</b><span>dias</span></div>
     <div class="tempo"><b id="t-h">--</b><span>horas</span></div>
@@ -188,7 +193,17 @@ footer{text-align:center;padding:26px 16px 34px;color:#9aa6bf;font-size:14px}
     <div class="stat"><b id="st-sorte">0</b><span>jogos no Dia de Sorte</span></div>
   </div>
 
-  <div class="card">
+  <div class="card encerrado" id="card-encerrado" hidden>
+    <h2>🔒 Cotas encerradas</h2>
+    <p>As apostas foram fechadas. Obrigado a todos que participaram! Agora é só acompanhar:</p>
+    <ol class="passos">
+      <li>Veja a sua cota na aba “Cotas”.</li>
+      <li>Acompanhe os jogos realizados na aba “Jogos feitos”.</li>
+      <li>Depois do sorteio, digite as dezenas na aba “Jogos feitos” para conferir o resultado.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="card-participar">
     <h2>📌 Como participar</h2>
     <ol class="passos">
       <li>Faça o Pix para a chave abaixo.
@@ -205,7 +220,7 @@ footer{text-align:center;padding:26px 16px 34px;color:#9aa6bf;font-size:14px}
 <section id="cotas">
   <div class="card">
     <h2>📊 Controle de Cotas</h2>
-    <p>Abaixo está a planilha oficial com todas as cotas registradas (pode haver atraso no registro da cota).</p>
+    <p>Abaixo está a planilha oficial com todas as cotas registradas (pode haver atraso no registro da cota).<strong id="aviso-cotas"></strong></p>
     <div class="card aviso fixo">⚠️ O valor do prêmio apresentado é meramente ilustrativo e corresponde a uma simulação. Sobre o montante total poderão incidir encargos, tributos e demais deduções legais, os quais podem alterar o valor final a ser efetivamente recebido.</div>
     <div class="planilha"><iframe title="Planilha de cotas" loading="lazy" src="https://docs.google.com/spreadsheets/d/1yYx0LPrmg3p2EEw2is6kENiefOYvQm5n/preview"></iframe></div>
     <p><a href="https://docs.google.com/spreadsheets/d/1yYx0LPrmg3p2EEw2is6kENiefOYvQm5n/preview" target="_blank" rel="noopener">Abrir a planilha em uma nova aba</a></p>
@@ -266,8 +281,9 @@ footer{text-align:center;padding:26px 16px 34px;color:#9aa6bf;font-size:14px}
    lá no HTML são substituídos por estes quando o site abre.
    ===================================================== */
 const CONFIG = {
+  encerrado: true,                        // true = cotas/apostas FECHADAS (esconde o Pix). Mude para false para reabrir
   valorCota: 30,                          // valor de cada cota (R$)
-  investido: 4920.00,                        // total investido em apostas (R$)
+  investido: 4920.00,                     // total investido em apostas (R$)
   jogosMega: 0,                           // quantidade de jogos na Mega-Sena
   jogosDiaDeSorte: 0,                     // quantidade de jogos no Dia de Sorte
   pix: "flsdoacoes@gmail.com",            // chave Pix
@@ -394,6 +410,10 @@ const brl = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
   set("#st-investido", CONFIG.investido, "R$ ", 2);
   set("#st-mega", CONFIG.jogosMega, "", 0);
   set("#st-sorte", CONFIG.jogosDiaDeSorte, "", 0);
+  if(CONFIG.encerrado){
+    $("#card-participar").hidden = true; $("#card-encerrado").hidden = false; $("#selo-fechado").hidden = false;
+    $("#aviso-cotas").textContent = " As cotas estão encerradas.";
+  }
   $("#chave-pix").textContent = CONFIG.pix;
   $("#pix-titular").textContent = CONFIG.titularPix;
 })();
